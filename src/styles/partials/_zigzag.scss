@@ -1,0 +1,48 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.zigzag {
+  @include tono($color-negro, $color-blanco, $color-texto-osc);
+
+  &__inner {
+    @include container;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    align-items: center;
+    gap: espacio('lg') espacio('xl');
+    padding-block: espacio('2xl');
+  }
+
+  &__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    h3 { font-size: 1.75rem; }
+    .btn { margin-top: espacio('xs'); }
+  }
+
+  &--invertida {
+    @include tono($color-plata, $color-negro, $color-texto-cla);
+    @include diagonal(5%, 0, 95%, 100%);
+
+    .zigzag__inner {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 5fr);
+      padding-block: 8.75rem;
+    }
+    .zigzag__texto { order: 2; }
+  }
+
+  // En celular siempre primero el texto y abajo las fotos
+  @include respond-to('lg') {
+    &__inner, &--invertida .zigzag__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: espacio('xl');
+    }
+    &--invertida {
+      @include diagonal(2%, 0, 98%, 100%);
+      .zigzag__texto { order: 0; }
+    }
+  }
+}

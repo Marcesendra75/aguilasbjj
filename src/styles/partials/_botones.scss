@@ -1,0 +1,54 @@
+@use 'sass:list';
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+// (fondo, texto, borde, fondo al pasar el cursor)
+$botones: (
+  'rojo':   ($color-rojo, $color-blanco, $color-rojo, $color-rojo-dark),
+  'negro':  ($color-negro, $color-blanco, $color-negro, $color-grafito),
+  'blanco': ($color-blanco, $color-negro, $color-blanco, $color-plata),
+  'linea':  (transparent, $color-blanco, $color-blanco, $color-rojo-dark),
+);
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border: 2px solid;
+  font: 600 1.0625rem/1.4 $font-texto;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transicion;
+
+  @each $nombre, $c in $botones {
+    &--#{$nombre} {
+      background: list.nth($c, 1);
+      color: list.nth($c, 2);
+      border-color: list.nth($c, 3);
+      &:hover { background: list.nth($c, 4); }
+    }
+  }
+}
+
+.flechas {
+  display: flex;
+  flex: none;
+  gap: espacio('xs');
+
+  &__btn {
+    @extend %boton-limpio;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid currentColor;
+    font-size: 1.25rem;
+
+    &--rojo {
+      background: $color-rojo;
+      border-color: $color-rojo;
+      color: $color-blanco;
+      &:hover { background: $color-rojo-dark; }
+    }
+  }
+}

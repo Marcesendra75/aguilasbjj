@@ -1,0 +1,72 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.ubicacion {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin-top: 2.25rem;
+
+  @include respond-to('lg') { grid-template-columns: minmax(0, 1fr); }
+
+  &__datos {
+    display: flex;
+    flex-direction: column;
+    gap: espacio('md');
+    padding: 2.5rem 2.25rem;
+    background: $color-plata;
+    color: $color-negro;
+
+    h2 { font-size: 1.375rem; font-weight: 600; }
+  }
+
+  &__botones {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: auto;
+  }
+}
+
+.mapa {
+  // Encierra los z-index internos de Leaflet para que no tapen el navbar
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: $color-carbon;
+
+  &__lienzo { flex: 1; min-height: 26rem; }
+
+  &__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio('xs') espacio('md');
+    padding: 1rem;
+  }
+}
+
+.pin {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 6px;
+  border: 3px solid $color-blanco;
+  border-radius: 50% 50% 50% 0;
+  background: $color-rojo;
+  transform: rotate(-45deg);
+
+  // Leaflet fuerza width: auto en las imágenes de los pines: hay que ganarle en especificidad
+  .leaflet-container .leaflet-marker-pane & img {
+    display: block;
+    width: 100%;
+    transform: rotate(45deg);
+  }
+}
+
+.pin-persona {
+  width: 22px;
+  height: 22px;
+  border: 4px solid $color-blanco;
+  border-radius: 50%;
+  background: #1d4fa3;
+  box-shadow: 0 0 0 2px #1d4fa3;
+}

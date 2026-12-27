@@ -1,0 +1,73 @@
+// ============================================
+// ÁGUILAS BJJ — Funciones, mixins y placeholders
+// ============================================
+@use 'sass:map';
+@use '../variables/variables' as *;
+
+// --- Funciones ---
+@function espacio($clave) {
+  @if not map.has-key($espacios, $clave) {
+    @error 'No existe el espacio "#{$clave}" en $espacios';
+  }
+  @return map.get($espacios, $clave);
+}
+
+// --- Responsive ---
+@mixin respond-to($clave) {
+  @media (max-width: map.get($breakpoints, $clave)) { @content; }
+}
+
+// --- Contenedor ---
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-pad;
+}
+
+// --- Fondo oscuro o claro, con su color de párrafo ---
+@mixin tono($fondo, $texto, $parrafo) {
+  background: $fondo;
+  color: $texto;
+  p { color: $parrafo; }
+}
+
+// --- Corte en diagonal, como los trazos de la bandera ---
+@mixin diagonal($arriba-izq: 0, $arriba-der: 0, $abajo-der: 100%, $abajo-izq: 100%) {
+  clip-path: polygon(0 $arriba-izq, 100% $arriba-der, 100% $abajo-der, 0 $abajo-izq);
+}
+
+// --- Texto de título ---
+@mixin titulo($min, $fluido, $max) {
+  font-family: $font-titulo;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp($min, $fluido, $max);
+  line-height: 0.95;
+}
+
+// --- Placeholders ---
+%boton-limpio {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+// Foto que hace zoom al pasar el cursor
+%foto-zoom {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: $color-negro;
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+}

@@ -1,0 +1,122 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  background: $color-negro;
+  border-bottom: 1px solid $color-grafito;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio('md');
+    min-height: $navbar-alto;
+    padding-inline: $container-pad;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: espacio('sm');
+    font: italic 800 1.75rem/1 $font-titulo;
+    text-decoration: none;
+    white-space: nowrap;
+
+    img { height: 60px; width: auto; }
+
+    small {
+      display: block;
+      margin-top: 0.2rem;
+      font: 500 0.875rem/1 $font-texto;
+      color: $color-texto-osc;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 1.3vw, 1.75rem);
+    margin-left: auto;
+  }
+
+  &__link {
+    padding: 0.75rem 0;
+    border-bottom: 3px solid transparent;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover, &--activo { border-color: $color-rojo; }
+  }
+
+  &__confirmar {
+    order: 1;
+    flex: none;
+    padding: 0.55rem 1.1rem;
+    background: $color-rojo;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color $transicion;
+
+    &:hover { background: $color-rojo-dark; }
+    &--menu { display: none; }   // solo en celular, dentro del menú
+  }
+
+  &__hamburguesa {
+    @extend %boton-limpio;
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  @include respond-to('xl') {
+    &__hamburguesa { display: block; order: 2; }
+    &__confirmar { margin-left: auto; }
+
+    &__menu {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      max-height: calc(100dvh - $navbar-alto);
+      overflow-y: auto;
+      padding: espacio('xs') $container-pad espacio('md');
+      background: $color-negro;
+      border-bottom: 4px solid $color-rojo;
+
+      &--abierto { display: flex; }
+    }
+
+    &__link {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid $color-grafito;
+      font-size: 1.25rem;
+    }
+  }
+
+  // En celular no entra al lado del logo: queda en la franja del inicio y en el menú
+  @include respond-to('sm') {
+    &__confirmar { display: none; }
+    &__confirmar--menu {
+      display: block;
+      order: -1;
+      margin: 0.75rem 0;
+      padding-block: 0.9rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  @include respond-to('xs') {
+    &__logo { font-size: 1.5rem; }
+  }
+}

@@ -1,0 +1,31 @@
+# Águilas BJJ — Hostinger (Apache)
+
+# 1) Forzar HTTPS y rutas de React Router (sin esto, recargar /horarios devuelve 404)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# 2) Cabeceras de seguridad
+#    La política de contenido solo deja cargar lo que el sitio usa: Google Fonts, el mapa
+#    y (para la próxima etapa) Supabase. Si se suma otro servicio externo, agregarlo acá.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# 3) No listar carpetas ni servir archivos ocultos o de configuración
+Options -Indexes
+<FilesMatch "^\.(?!well-known)|\.(env|sql|md|log)$">
+  Require all denied
+</FilesMatch>

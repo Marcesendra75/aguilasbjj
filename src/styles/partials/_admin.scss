@@ -1,0 +1,254 @@
+@use 'sass:list';
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.panel__tabs {
+  display: flex;
+  gap: espacio('md');
+  margin-bottom: 2rem;
+}
+
+.panel__tab {
+  padding: 0.6rem 0;
+  border-bottom: 4px solid transparent;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &--activa { border-color: $color-rojo; }
+}
+
+.panel__cuenta {
+  display: inline-block;
+  min-width: 1.6rem;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  background: $color-rojo;
+  font-size: 1rem;
+  text-align: center;
+}
+
+// Aviso de alumnos por aprobar, arriba del calendario
+.panel__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem espacio('md');
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.3rem;
+  background: $color-plata;
+  color: $color-negro;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+// Cinturón chiquito al lado de cada alumno
+.cinta {
+  flex: none;
+  display: inline-block;
+  width: 2.4rem;
+  height: 0.75rem;
+  border: 1px solid rgba($color-blanco, 0.45);
+
+  @each $nombre, $c in $faixas {
+    &--#{$nombre} {
+      background: linear-gradient(90deg, list.nth($c, 1) 60%, list.nth($c, 2) 60% 88%, list.nth($c, 1) 88%);
+    }
+  }
+}
+
+// ── Calendario ───────────────────────────────
+.agenda {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  align-items: start;
+  gap: espacio('lg');
+
+  @include respond-to('lg') { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+
+  &__mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    h1 { @include titulo(2rem, 4vw, 2.75rem); }
+
+    button {
+      @extend %boton-limpio;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border: 2px solid $color-acero;
+      font-size: 1.25rem;
+    }
+  }
+
+  &__grilla {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+  }
+
+  &__semana { padding-bottom: 0.4rem; font-size: 0.9375rem; color: $color-texto-osc; }
+
+  &__dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: 0.35rem 0;
+    border: 2px solid transparent;
+    background: $color-carbon;
+    color: $color-acero;
+    font: 500 0.9375rem/1.3 $font-texto;
+
+    &--hoy { border-color: $color-acero; }
+
+    &--clase {
+      background: $color-rojo;
+      color: $color-blanco;
+      cursor: pointer;
+
+      strong { font: italic 800 1.9rem/1 $font-titulo; }
+    }
+    &--suspendida { background: $color-grafito; text-decoration: line-through; }
+    &--elegido { border-color: $color-blanco; }
+  }
+
+  &__ayuda { margin-top: 0.8rem; font-size: 1rem; color: $color-texto-osc; }
+}
+
+.lista {
+  padding: 1.5rem;
+  background: $color-carbon;
+
+  h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+
+  &__total { margin-block: 0.8rem; font-size: 1.25rem; font-weight: 600; }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: espacio('sm');
+    min-height: 3.25rem;
+    border-bottom: 1px solid $color-grafito;
+  }
+
+  &__nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  &__no { margin-top: 1rem; color: $color-texto-osc; }
+
+  &__vino {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.6rem;
+
+    input { width: 1.4rem; height: 1.4rem; accent-color: $color-rojo; }
+  }
+
+  &__suspender {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: espacio('md');
+
+    input {
+      display: block;
+      width: 100%;
+      min-height: 3rem;
+      margin-top: 0.3rem;
+      padding: 0.5rem 0.8rem;
+      border: 0;
+      font: 400 1.0625rem/1.4 $font-texto;
+    }
+  }
+}
+
+// ── Alumnos ──────────────────────────────────
+.fichas {
+  h2 { margin: 2rem 0 0.8rem; font-size: 1.5rem; font-weight: 600; }
+  section:first-of-type h2 { margin-top: 0; }
+  ul { display: grid; gap: 0.6rem; }
+}
+
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem espacio('md');
+  padding: 1.1rem 1.3rem;
+  background: $color-carbon;
+
+  &__datos {
+    display: grid;
+    flex: 1 1 18rem;
+
+    strong { font-size: 1.1875rem; font-weight: 600; }
+    span { color: $color-texto-osc; }
+  }
+
+  &__autorizacion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+
+    input { flex: none; width: 1.4rem; height: 1.4rem; accent-color: $color-rojo; }
+  }
+
+  &__faixa {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    select { min-height: 3rem; padding: 0 0.6rem; border: 0; font: 400 1.0625rem $font-texto; }
+  }
+
+  &__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+}
+
+// ── Van confirmando (debajo del calendario) ──
+.van {
+  margin-top: espacio('lg');
+
+  h2 { margin-bottom: 0.8rem; font-size: 1.5rem; font-weight: 600; }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.2fr) 5rem minmax(0, 1.2fr) 7rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.85rem 1.3rem;
+    border-bottom: 1px solid $color-grafito;
+    background: $color-carbon;
+
+    @include respond-to('sm') {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      padding-inline: 1rem;
+    }
+  }
+
+  &__nombre { font-weight: 600; overflow-wrap: anywhere; }
+
+  &__voy {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border: 2px solid $color-acero;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+
+    &--si { border-color: $color-rojo; background: $color-rojo; }
+  }
+
+  &__clase, &__hora { color: $color-texto-osc; }
+  &__hora { text-align: right; }
+
+  @include respond-to('sm') {
+    &__clase { grid-column: 2; }
+    &__hora  { grid-column: 3; }
+  }
+}

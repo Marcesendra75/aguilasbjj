@@ -1,0 +1,14 @@
+// Base de las páginas internas (Horarios, Dónde estamos, 404)
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.pagina {
+  @include container;
+  padding-block: espacio('xl') espacio('2xl');
+
+  &__bajada {
+    max-width: 60ch;
+    margin: 1rem 0 2.5rem;
+    color: $color-texto-osc;
+  }
+}

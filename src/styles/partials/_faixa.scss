@@ -1,0 +1,30 @@
+@use 'sass:list';
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.faixa {
+  width: min(26rem, 100%);
+
+  &__tela {
+    display: block;
+    height: 3rem;
+    border: 1px solid rgba($color-blanco, 0.45);
+  }
+
+  &__nombre {
+    display: block;
+    margin-top: espacio('xs');
+    font-weight: 600;
+  }
+
+  // Tela + punta de cada graduación, con las costuras por encima
+  @each $nombre, $c in $faixas {
+    &--#{$nombre} .faixa__tela {
+      $tela: list.nth($c, 1);
+      $punta: list.nth($c, 2);
+      background:
+        repeating-linear-gradient(transparent 0 11px, rgba($color-blanco, 0.22) 11px 12px),
+        linear-gradient(90deg, $tela 68%, $punta 68% 91%, $tela 91%);
+    }
+  }
+}

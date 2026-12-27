@@ -1,0 +1,42 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.modal {
+  width: min(1100px, 100% - 2rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: $color-carbon;
+  color: $color-blanco;
+
+  &::backdrop { background: rgba($color-negro, 0.88); }
+
+  &__img {
+    display: block;
+    width: 100%;
+    max-height: 68dvh;
+    object-fit: contain;
+    background: $color-negro;
+  }
+
+  &__texto {
+    padding: espacio('md') 2rem 2rem;
+    p { max-width: 68ch; color: $color-texto-osc; white-space: pre-line; }
+  }
+
+  &__cerrar {
+    @extend %boton-limpio;
+    position: absolute;
+    top: espacio('sm');
+    right: espacio('sm');
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: $color-rojo;
+    color: $color-blanco;
+    font-size: 1.4rem;
+    &:hover { background: $color-rojo-dark; }
+  }
+}

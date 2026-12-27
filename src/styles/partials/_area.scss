@@ -1,0 +1,60 @@
+// Marco del área privada: ingreso, alumnos y panel del profe
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem $container-pad;
+  border-bottom: 4px solid $color-rojo;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: espacio('sm');
+    font: italic 800 1.5rem/1 $font-titulo;
+    text-decoration: none;
+  }
+
+  &__salir {
+    @extend %boton-limpio;
+    padding: 0.7rem 0.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.area {
+  @include container;
+  padding-block: 2.5rem espacio('xl');
+
+  &__aviso { display: grid; justify-items: start; gap: 1rem; }
+}
+
+.ingreso {
+  max-width: 34rem;
+  margin-inline: auto;
+
+  &__bajada { margin-top: 0.9rem; color: $color-texto-osc; }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio('sm');
+    margin-top: espacio('md');
+  }
+
+  &__otros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem espacio('md');
+    margin-top: 1rem;
+
+    button {
+      @extend %boton-limpio;
+      padding: 0.7rem 0;
+      text-decoration: underline;
+    }
+  }
+}

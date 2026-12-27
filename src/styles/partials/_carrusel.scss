@@ -1,0 +1,53 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.carrusel {
+  min-width: 0;
+
+  &__card { background: $color-carbon; }
+
+  &__foto {
+    @extend %boton-limpio;
+    @extend %foto-zoom;
+    cursor: zoom-in;
+    @include diagonal($abajo-der: 92%);
+
+    img { aspect-ratio: 16 / 10; object-position: 50% 12%; }
+    &:is(:hover, :focus-visible) img { transform: scale(1.08); }
+  }
+
+  &__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio('md');
+    min-height: 7.25rem;
+    padding: 0.9rem 1.75rem 1.6rem;
+
+    @include respond-to('xs') { padding-inline: 1.1rem; }
+  }
+
+  &__miniaturas {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: espacio('sm');
+    margin-top: espacio('sm');
+  }
+
+  &__mini {
+    @extend %boton-limpio;
+    @extend %foto-zoom;
+    border-bottom: 5px solid transparent;
+    background-clip: padding-box;
+
+    img { aspect-ratio: 4 / 3; }
+    &:is(:hover, :focus-visible) img { transform: scale(1.08); }
+    &--activa { border-color: $color-rojo; }
+  }
+}
+
+.zigzag--invertida .carrusel {
+  &__card { background: $color-blanco; }
+  &__foto { @include diagonal($abajo-izq: 92%); }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Claves: nunca subir a GitHub
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store

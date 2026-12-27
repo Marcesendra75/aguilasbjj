@@ -1,0 +1,12 @@
+@use 'mixins' as *;
+
+.footer__inner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: espacio('md') 5rem;
+  padding-block: 3.5rem 6rem;   // lugar para el botón de WhatsApp
+
+  strong { font-weight: 600; }
+}

@@ -1,0 +1,45 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.semana {
+  display: grid;
+  // Se acomoda sola según cuántos días tengan clase
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.75rem 1rem;
+
+  &__dia {
+    h2 {
+      margin-bottom: espacio('sm');
+      padding-bottom: 0.6rem;
+      border-bottom: 4px solid $color-rojo;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+    ul { display: grid; gap: 0.6rem; }
+  }
+}
+
+.clase {
+  padding: 1.4rem 1.25rem;
+  background: $color-rojo;
+  color: $color-blanco;
+
+  strong {
+    display: block;
+    font: italic 800 clamp(2.25rem, 4vw, 3.25rem)/1 $font-titulo;
+  }
+}
+
+// Aviso para los que ya son alumnos, debajo de los días
+.ya-entreno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem espacio('md');
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  background: $color-carbon;
+
+  p { flex: 1 1 18rem; font-size: 1.1875rem; font-weight: 600; }
+}

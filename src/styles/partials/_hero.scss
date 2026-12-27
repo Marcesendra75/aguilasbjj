@@ -1,0 +1,30 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  &__bandera {
+    display: block;
+    width: 100%;
+  }
+
+  &__franja {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio('md') espacio('lg');
+    padding: 2.75rem $container-pad;
+    background: $color-rojo;
+
+    h1 {
+      @include titulo(2.4rem, 4.4vw, 4rem);
+      max-width: 18ch;
+    }
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio('sm');
+  }
+}

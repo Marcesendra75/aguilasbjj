@@ -1,0 +1,49 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+@mixin campo {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: $color-blanco;
+  color: $color-negro;
+  font: 400 1.0625rem/1.4 $font-texto;
+
+  &:focus-visible { border-color: $color-rojo; }
+  &::placeholder { color: #6a6a6c; }
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: espacio('md');
+
+  label { display: block; font-weight: 600; }
+  input, select { @include campo; }
+
+  &__fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.1rem;
+  }
+
+  &__error {
+    padding: 0.7rem 1rem;
+    background: $color-plata;
+    color: #8f0203;
+    font-weight: 600;
+
+    &:empty { display: none; }
+  }
+
+  &__aviso {
+    padding: 0.7rem 1rem;
+    background: $color-carbon;
+  }
+}
+
+.btn:disabled { opacity: 0.6; cursor: wait; }

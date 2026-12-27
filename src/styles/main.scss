@@ -1,0 +1,26 @@
+// ============================================
+// ÁGUILAS BJJ — main.scss
+// Punto de entrada de estilos
+// ============================================
+@use 'partials/reset';
+@use 'partials/typography';
+@use 'partials/botones';
+@use 'partials/navbar';
+@use 'partials/footer';
+@use 'partials/hero';
+@use 'partials/confirmar';
+@use 'partials/zigzag';
+@use 'partials/carrusel';
+@use 'partials/modal';
+@use 'partials/faixa';
+@use 'partials/novedades';
+@use 'partials/descuento';
+@use 'partials/cupon';
+@use 'partials/paginas';
+@use 'partials/horarios';
+@use 'partials/mapa';
+@use 'partials/wa-float';
+@use 'partials/area';
+@use 'partials/formulario';
+@use 'partials/alumno';
+@use 'partials/admin';

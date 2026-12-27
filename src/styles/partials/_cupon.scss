@@ -1,0 +1,46 @@
+// Cupón de la semana gratis (página de horarios)
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.cupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: espacio('lg');
+  margin-top: 3.5rem;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  background: $color-rojo;
+
+  // Troquel: la línea punteada que separa el QR, como en un cupón de papel
+  &__qr {
+    width: 14rem;
+    height: 14rem;
+    image-rendering: pixelated;
+    outline: 3px dashed $color-blanco;
+    outline-offset: 14px;
+
+    @include respond-to('sm') { margin: 14px auto; }
+  }
+
+  &__texto { flex: 1 1 24rem; min-width: 0; }
+
+  &__oferta {
+    margin: 0.9rem 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio('sm');
+    margin-block: espacio('md');
+  }
+
+  &__despues a { font-weight: 600; }
+}
+
+@include respond-to('sm') {
+  .cupon__texto { flex-basis: 100%; }
+}

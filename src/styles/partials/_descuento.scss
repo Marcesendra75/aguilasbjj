@@ -1,0 +1,30 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.descuento {
+  background: $color-rojo;
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.5rem espacio('xl');
+    padding-block: espacio('xl');
+
+    > div { flex: 1 1 20rem; }
+    p { max-width: 48ch; margin: 0.9rem 0 espacio('md'); }
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio('sm');
+  }
+
+  &__qr {
+    width: 15rem;
+    height: 15rem;
+    image-rendering: pixelated;
+  }
+}

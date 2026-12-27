@@ -1,0 +1,75 @@
+@use '../variables/variables' as *;
+@use 'mixins' as *;
+
+.novedades {
+  @include tono($color-plata, $color-negro, $color-texto-cla);
+  @include diagonal($arriba-der: 5%);
+
+  &__inner {
+    @include container;
+    padding-block: 7.5rem espacio('2xl');
+  }
+
+  &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: espacio('md') espacio('lg');
+    margin-bottom: 2.5rem;
+
+    p { margin-top: 0.9rem; }
+  }
+
+  &__pista {
+    --visibles: 3;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visibles) - 1) * #{espacio('md')}) / var(--visibles));
+    gap: espacio('md');
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    @include respond-to('lg') { --visibles: 2; }
+    @include respond-to('sm') { --visibles: 1; }
+    @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+  }
+}
+
+.novedad {
+  @extend %boton-limpio;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: $color-blanco;
+
+  &:focus-visible { outline-offset: -3px; }
+
+  &__foto {
+    @extend %foto-zoom;
+    img { aspect-ratio: 4 / 3; }
+  }
+  &:is(:hover, :focus-visible) &__foto img { transform: scale(1.08); }
+
+  &__cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem 1.75rem;
+
+    strong { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+  }
+
+  &__fecha { color: #555; }
+
+  &__leer {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    color: $color-rojo-dark;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
